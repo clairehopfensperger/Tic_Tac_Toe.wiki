@@ -1,4 +1,22 @@
 ## Objective
-Our goal was to make a Tic-Tac-Toe game with different multiplayer capabilities: Player1 VS. Player2 or Player1 VS. AI with two difficulty levels.
-<br><br>
-When starting to design our game, we decided to tackle the VGA first. Once we got the VGA to work how we wanted, we moved on to the actual game logic of Tic-Tac-Toe. This ended up being a huge FSM that would take in each player's move and then update the value of that register and then go on to redraw the grid. Once that was done we added another branch to our FSM that goes into states that gets an AI move and then places that move in a register and in turn, in the grid. Every time a player moves we check to see if there is a win by checking the values in each register to see if there are three in a row. We added some aesthetic things that weren’t in our initial project design like the seven segment display that shows whose turn it is and who wins and the screen turning to the color of the winning player when the game is over. “P0”: Tie, “P1”:Player 1’s turn/ Player 1 win, “P2”: Player 2’s turn/ Player 2 win.
+Our goal was to make a Tic-Tac-Toe game with different multiplayer capabilities: Player1 VS. Player2 and Player1 VS. AI with two difficulty levels.
+<br>
+
+## Approach to Creating Game
+### Problems we needed to solve:
+- Checking validity of moves (if box is already full)
+- Addressing wins or ties
+- Placing markers for moves
+- Actually creating the graphics
+- Creating AI with different modes
+<br>
+
+### Steps we took:
+1. <u>Figure out VGA:</u> We needed to first make or get a VGA module then learn how to use it. Figuring out how to make our design and update the screen with the VGA took the majority of the time we spent on this project. We initially made a display module that held our finite state machine that drew the empty Tic-Tac-Toe grid and instantiated the VGA module.
+2. <u>Create game logic:</u> In the top level module, we made the finite state machine that would run the whole Tic-Tac-Toe game and hold all of the game logic.
+3. <u>Connect VGA module to top level module:</u> We struggled with figuring out how to update the screen whenever a player moved, so ultimately we moved the display finite state machine into the top level module finite state machine so we could draw the initial empty grid then draw blocks on top of the empty grid whenever a player made a valid move.
+4. <u>Test Player1 VS. Player2 mode:</u> Once we got our Player1 VS. Player2 mode implemented, we tested it repetitively to ensure it worked and we worked out any issues that arose. We ran into a problem where two of our grids couldn't be recolored yet their registers held the player value, and to fix this problem we had to find and fix several small typos. 
+5. <u>Create AI:</u> After our Player1 VS. Player2 mode worked well, we moved on to creating our AI so we could play against "the computer." For easy mode, we made it so the AI placed in the first open grid space. For hard mode, we looked up a Tic-Tac-Toe priority move list and hardcoded as many cases for each of the priority moves that we could think of. While we tried to account for every move case so the AI was unbeatable, human error on our part could allow the user to beat the AI if we missed certain cases.
+6. <u>Debug:</u> What's a good project without problems to be solved?
+7. <u>Aesthetics:</u> When we completed the functionality of Tic-Tac-Toe, we decided to add some features that bettered the aesthetics of our game. We utilized the seven segment displays to show which player's turn it is and who wins. We also decided to show who wins on the screen by turning the whole screen the color of the winning player.
+<br>
