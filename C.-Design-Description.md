@@ -1,7 +1,9 @@
-## Tic_Tac_Toe.v
+## <i>Tic_Tac_Toe.v</i>
 
-## AI_decide.v
+## <i>AI_decide.v</i>
 
-## four_val_display.v
+## <i>four_val_display.v</i>
 
-## seven_segment.v
+## <i>seven_segment.v</i>
+
+## <i>vga_adapter.v</i>
