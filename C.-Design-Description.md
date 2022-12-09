@@ -1,4 +1,5 @@
 ## Finite State Diagram:
+This FSM controls the whole game, following the simplified process of: <u>player 1 move</u> -> <u>check validity</u> -> <u>update board</u> -> <u>check outcome</u> -> <u>player 2 move</u> -> <u>check validity</u> -> <u>update board</u> -> <u>check outcome</u> -> repeat until a player wins or they tie
 <p align = "center">
 <img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_0570.jpg" width = 500>
 </p>
@@ -6,17 +7,36 @@
 ### Notes:
 - This diagram was made before we implemented the FSM in our program so some of the state names may be slightly altered
 - The "start" variable to move from the START state to the P1 state doesn't exist in our implemented FSM
-- [DRAW BOARD]: ~70 states necessary to draw our empty grid, did not want to draw all of those on the diagram
-- [REDRAW]: ~63 states necessary to redraw the 9 separate grid boxes depending on which box people play in
-- [DISPLAY OUTCOME]: ~7 states necessary to draw final outcome screen of the whole screen being one color
+- **`[DRAW BOARD]`**: ~70 states necessary to draw our empty grid, did not want to draw all of those on the diagram
+- **`[REDRAW]`**: ~63 states necessary to redraw the 9 separate grid boxes depending on which box people play in
+- **`[DISPLAY OUTCOME]`**: ~7 states necessary to draw final outcome screen of the whole screen being one color
+<br>
+
+## Board Controls:
+
 <br>
 
 ## <i>Tic_Tac_Toe.v</i>
+This is our top module that controls our entire game. It holds the FSM depicted above and handles user input for moves and AI enable and AI mode, output to seven segment and VGA, and instantiations of other modules. Our design consists of nine registers, one for each grid square, that held a value, '00' for empty, '01' for player 1, and '10' for player 2. Each time a user tries to make a move, their move is checked for validity, and their move is valid if the square they want to move to is empty ('00'). Then, the user's corresponding value is placed in that specific grid register, the screen is updated with the user's corresponding color (green for player 1 and pink for player 2) in the chosen grid square, and the outcome of the game is checked. The possible outcomes are "in progress," "player 1 win," "player 1 lose," and "tie." The game moves on to the other player if the outcome is "in progress," or if the outcome is any of the either three, then the screen changes to show who won (green for player 1, pink for player 2, or white for tie). 
+<br><br>
+<br>
 
 ## <i>AI_decide.v</i>
 
+<br>
+
 ## <i>four_val_display.v</i>
+
+<br>
 
 ## <i>seven_segment.v</i>
 
+<br>
+
 ## <i>vga_adapter.v</i>
+
+<br>
+<br>
+
+Our design consists of 9 registers, each storing values that tell which player is in each register. Initially our FSM waits to receive a valid input that could be used as a move. The validity of this move is based on if the value in the register is 00. If that value is 00 then that register’s value is changed depending on which player is trying to place a move there (01 for player1 and 10 for player2).  After a move is placed successfully the FSM then goes on to redraw the grid with the new register location colored in to which value is stored in it. After the grid is redrawn, the FSM then checks to see if the game is still in progress or if one of the players have won. If a player has won, the screen is redrawn to display the winning color (Green for player1, pink for player 2,
+and white for a tie). The top level module has two extra inputs. One for selecting a gamemode (PVP or PVCOMPUTER) and the other for selecting the difficulty of the computer. Once the mode is selected the FSM will go through the branch that gets a valid move from the AI module that is instantiated in our top level module. 
