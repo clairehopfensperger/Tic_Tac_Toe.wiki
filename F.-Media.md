@@ -1,5 +1,7 @@
 ## Images of Display
 
+### Demo video:
+
 ### Grid:
 <p align = "center">
 <img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6944.jpg" width = 400>
