@@ -2,7 +2,7 @@
 
 ### Empty grid set on reset:
 <p align = "center">
-<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6923.JPG" width = 700>
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6923.JPG" width = 600>
 </p><br>
 
 ### Both players' colors on grid:
