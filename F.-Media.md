@@ -1,6 +1,7 @@
 ## Images of Display
 
 ### Demo video:
+<br>
 
 ### Grid:
 <p align = "center">
