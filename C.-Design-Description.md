@@ -5,6 +5,7 @@
 
 ### Notes:
 - This diagram was made before we implemented the FSM in our program so some of the state names may be slightly altered
+- The "start" variable to move from the START state to the P1 state doesn't exist in our implemented FSM
 - [DRAW BOARD]: ~70 states necessary to draw our empty grid, did not want to draw all of those on the diagram
 - [REDRAW]: ~63 states necessary to redraw the 9 separate grid boxes depending on which box people play in
 - [DISPLAY OUTCOME]: ~7 states necessary to draw final outcome screen of the whole screen being one color
