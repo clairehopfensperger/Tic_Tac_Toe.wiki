@@ -1,6 +1,6 @@
 ## Images of Display
 
-#### Empty grid set on reset:
+### Empty grid set on reset:
 <p align = "center">
 <img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6923.JPG" width = 600>
 </p><br>
@@ -23,4 +23,21 @@
 ### Tie screen:
 <p align = "center">
 <img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6926.JPG" width = 600>
+</p><br>
+
+### Player 1 on seven segment:
+Displays turn and win
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6931.jpg" width = 600>
+</p><br>
+
+### Player 2 on seven segment:
+Displays turn and win
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6932.jpg" width = 600>
+</p><br>
+
+### Tie on seven segment:
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6943.jpg" width = 600>
 </p><br>
