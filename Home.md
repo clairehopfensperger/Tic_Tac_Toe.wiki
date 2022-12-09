@@ -1,4 +1,6 @@
 Welcome to the Tic-Tac-Toe wiki page!
+<br><br>
+Created by Claire Hopfensperger and Sam Stage
 <br>
 # Directory
 ### <a href="https://github.com/clairehopfensperger/Tic_Tac_Toe/wiki/A.-Problem-Description">A. Problem Description</a>
