@@ -1,5 +1,15 @@
 ## Images of Display
 
+### Grid:
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6944.jpg" width = 400>
+</p><br>
+
+### Diagram of controls:
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6930.JPG" height = 600>
+</p><br>
+
 ### Empty grid set on reset:
 <p align = "center">
 <img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6923.JPG" width = 600>
