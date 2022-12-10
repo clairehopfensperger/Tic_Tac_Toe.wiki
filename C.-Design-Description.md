@@ -4,7 +4,11 @@ This FSM controls the whole game, following the simplified process of: <u>player
 <img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_0570.jpg" width = 500>
 </p>
 
-### Notes:
+### State Descriptions:
+
+<br>
+
+### Other Notes:
 - This diagram was made before we implemented the FSM in our program so some of the state names may be slightly altered
 - The "start" variable to move from the START state to the P1 state doesn't exist in our implemented FSM
 - **`[DRAW BOARD]`**: ~70 states necessary to draw our empty grid, did not want to draw all of those on the diagram
@@ -31,7 +35,18 @@ This is our top module that controls our entire game. It holds the FSM depicted 
 <br>
 
 ## <i>AI_decide.v</i>
+This module is all of our hard-coded cases that determine what move the AI choses based on how the user has moved. The inputs are the mode selected by the user and the values held in the nine grid registers. The output is what grid square the AI decides to place in. If easy mode is selected, the AI choses to first open grid square there is and returns that value. If hard mode is selected, the AI follows the move priority list shown below and goes through the cases we hard-coded to determine the best move to make and returns the value of the grid the AI choses to place in.
+<br><br>
 
+### Move Priority:
+1. Next win
+2. Block opponent win
+3. Fork (has 2 corners, opposite two corners are empty, place in center)
+4. Block opponent fork (opponent has 2 corners, opposite two corners are empty, place in center)
+5. Play center
+6. Play opposite corner (opponent has corner, place opposite)
+7. Empty corner
+8. Empty side
 <br>
 
 ## <i>four_val_display.v</i>
