@@ -1,6 +1,6 @@
 ## Objective
 Our goal was to make a Tic-Tac-Toe game with different multiplayer capabilities: Player1 VS. Player2 and Player1 VS. AI with two difficulty levels.
-<br>
+<br><br>
 
 ## Approach to Creating Our Game
 
