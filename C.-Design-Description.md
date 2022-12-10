@@ -91,4 +91,4 @@ This module converts input values to the necessary binary strings to display the
 ## <i>vga_adapter.v</i>
 This module works by taking in x, y, color, and plot values, and it outputs the necessary values to display colors on the monitor. The x and y values are the specific coordinates in the 320x240 display where the VGA is to draw something, the color value is a three bit value that represents one of eight possible colors, and the plot value is whether or not to actually draw the color at that location. We always kept plot at 1'b1 because we always wanted to draw our colors at the specified locations.
 <br><br>
-We got this module along with the VGA modules instantiated in this one from <b>Sonny Grooms</b> who initially got it from <b>Obed Amaning-Yeboah</b>.
+<b><u>We got this module along with the VGA modules instantiated in this one from Sonny Grooms who initially got it from Obed Amaning-Yeboah.</u></b>
