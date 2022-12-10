@@ -35,7 +35,7 @@ This is our top module that controls our entire game. It holds the FSM depicted 
 <br>
 
 ## <i>AI_decide.v</i>
-This module is all of our hard-coded cases that determine what move the AI choses based on how the user has moved. The inputs are the mode selected by the user and the values held in the nine grid registers. The output is what grid square the AI decides to place in. If easy mode is selected, the AI choses to first open grid square there is and returns that value. If hard mode is selected, the AI follows the move priority list shown below and goes through the cases we hard-coded to determine the best move to make and returns the value of the grid the AI choses to place in.
+This module is all of our hard-coded cases that determine what move the AI choses based on how the user has moved. The inputs are the mode selected by the user and the values held in the nine grid registers. The output is what grid square the AI decides to place in. If easy mode is selected, the AI choses to first open grid square there is and returns that value. If hard mode is selected, the AI follows the [move priority list](https://stackoverflow.com/questions/125557/what-algorithm-for-a-tic-tac-toe-game-can-i-use-to-determine-the-best-move-for) shown below and goes through the cases we hard-coded to determine the best move to make and returns the value of the grid the AI choses to place in.
 <br><br>
 
 ### Move Priority:
