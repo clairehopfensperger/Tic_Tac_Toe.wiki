@@ -12,8 +12,17 @@ This FSM controls the whole game, following the simplified process of: <u>player
 - **`[DISPLAY OUTCOME]`**: ~7 states necessary to draw final outcome screen of the whole screen being one color
 <br>
 
-## Board Controls:
+## Game Functionality:
+### [Video Explaining Game Functionality](https://youtu.be/mofNEIdlK9Q)
+### Grid:
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6944.jpg" width = 400>
+</p><br>
 
+### Diagram of controls:
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6930.JPG" height = 600>
+</p><br>
 <br>
 
 ## <i>Tic_Tac_Toe.v</i>
