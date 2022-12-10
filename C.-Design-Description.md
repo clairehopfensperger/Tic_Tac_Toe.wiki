@@ -63,7 +63,26 @@ This module is all of our hard-coded cases that determine what move the AI chose
 
 ## <i>four_val_display.v</i>
 This module instantiates the seven_segment module four times, one for each of the four displays we used, and decides what input value we want to display on the seven segment modules. We purposefully made the "thousands place" and "hundreds place" blank so we could make our display look more clean. The "tens place" or "most significant bit" always shows 'P' for player, and the "ones place" or "least significant bit" shows the current player value (1 for player 1, 2 for player 2) or who wins (1 for player 1, 2 for player 2, or 0 for tie).
-<br><br>
+<br>
+
+### Seven Segment Displays:
+#### <u>Player 1 on seven segment:</u>
+Displays turn and win
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6931.jpg" width = 500>
+</p><br>
+
+#### <u>Player 2 on seven segment:</u>
+Displays turn and win
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6932.jpg" width = 500>
+</p><br>
+
+#### <u>Tie on seven segment:</u>
+<p align = "center">
+<img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6943.jpg" width = 500>
+</p><br>
+<br>
 
 ## <i>seven_segment.v</i>
 This module converts input values to the necessary binary strings to display the values on the seven segment displays. Since the seven segment displays are active low, to turn on specific segments, we have to send a 0 there while we send a 1 to the segments we don't want to turn on.
