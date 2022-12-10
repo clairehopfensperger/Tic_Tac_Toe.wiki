@@ -5,15 +5,27 @@ This FSM controls the whole game, following the simplified process of: <u>player
 </p>
 
 ### State Descriptions:
-
+- **`INIT`**: FSM goes to this state on reset. It sets the initial values necessary to start the game such as setting the grid register values to empty ('00') and the color of the grid squares to default. This state goes to all the draw board states which draw the initial empty board which then go to **`START`**.
+- **`START`**: This state initializes more variables necessary to the FSM. This state goes to **`P1`**.
+- **`P1`**: This state sets the user value to player1 ('01') then goes to **`GET_MOVE_P1`**.
+- **`GET_MOVE_P1`**: This state sets p1_move to whichever grid value the player attempts to place in, then it goes to **`CHECK_VALIDITY`**.
+- **`P2`**: If AI enable is 0, this state sets the user value to player2 ('10') then goes to **`GET_MOVE_P2`**. If AI enable is 1, this state sets the user value to player2 ('10') then goes to **`GET_MOVE_AI`**.
+- **`GET_MOVE_P2`**: This state sets p2_move to whichever grid value the player attempts to place in, then it goes to **`CHECK_VALIDITY`**.
+- **`GET_MOVE_AI`**: This state sets p2_move to whichever grid value the AI module decides to attempt to place in, then it goes to **`CHECK_VALIDITY`**.
+- **`CHECK_VALIDITY`**: This state checks if the user's attempted grid value (p1_move or p2_move) that they want to place in is empty. If it is empty, then this state goes to **`UPDATE_GRID`**. If it is not empty, then depending on user value, it goes to **`GET_MOVE_P1`** if user is player1 and AI enable is 0, **`GET_MOVE_P2`** is user is player2 and AI enable is 0, or **`GET_MOVE_AI`** if user is player2 and AI enable is 1.
+- **`UPDATE_GRID`**: This state sets the value of the attempted grid register as the player who moved there ('01' for player 1, '10' for player 2), then it goes to **`UPDATE_BOARD`**.
+- **`UPDATE_BOARD`**: Based on what p1_move or p2_move hold and which user's turn it is, this module goes to the specific grid square redraw state which redraws the specified grid square with the user's color, then those states go to **`CHECK_OUTCOME`**.
+- **`CHECK_OUTCOME`**: This state checks if a player won, if it's a tie, or if the game is still in progress. If the game is still in progress, then the next state is either **`P1`** if the current user is player2, or **`P2`** if the current user is player1. If the game is not in progress, then this state goes to **`END`**.
+- **`END`**: This state goes to the display outcome states that display one color on the whole screen matching who won (green for player 1, pink for player 2, or white for a tie) then repeatedly cycles through the display end state until the game is reset.
 <br>
 
 ### Other Notes:
 - This diagram was made before we implemented the FSM in our program so some of the state names may be slightly altered
 - The "start" variable to move from the START state to the P1 state doesn't exist in our implemented FSM
-- **`[DRAW BOARD]`**: ~70 states necessary to draw our empty grid, did not want to draw all of those on the diagram
-- **`[REDRAW]`**: ~63 states necessary to redraw the 9 separate grid boxes depending on which box people play in
-- **`[DISPLAY OUTCOME]`**: ~7 states necessary to draw final outcome screen of the whole screen being one color
+- The end and display outcome states are flipped in our actual implementation, they are described correctly in the descriptions above
+- **`[DRAW BOARD]`**: ~70 states necessary to draw our empty grid, did not want to write all of those on the diagram
+- **`[REDRAW]`**: ~63 states necessary to redraw the 9 separate grid boxes depending on which box people play in (green for player 1, pink for player 2)
+- **`[DISPLAY OUTCOME]`**: ~7 states necessary to draw final outcome screen of the whole screen being one color depending on who the winner is (green for player 1, pink for player 2, or white for a tie)
 <br>
 
 ## Game Functionality:
