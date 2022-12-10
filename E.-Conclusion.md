@@ -1,1 +1,3 @@
 conclusion here
+
+To present our game logic, AI, and working FSM we used the VGA output on the FPGA board. Each move redraws the grid and our AI gives a move to set to an empty register and the VGA shows that by redrawing the screen everytime our FSM gets valid moves. We also used seven segment displays to show which players turn it is and which player has won the game. Another useful debugging feature we added was that we had two lights for every register and they displayed the value that the register was holding (00 or off for empty, 01 for player1 and 10 for player2).
