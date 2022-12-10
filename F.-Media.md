@@ -1,4 +1,23 @@
-## Demo Video
+This is all of the media we included in our report condensed to one page.
+<br>
+
+## Demonstrations of Different Outcomes
+
+### [Player 1 VS Player 2 - Player 1 Wins](https://youtu.be/MzhnGZ53OdE)<br>
+
+### [Player 1 VS Player 2 - Player 2 Wins](https://youtu.be/Fl99ZFL1rMg)<br>
+
+### [Player 1 VS Player 2 - Tie](https://youtu.be/9-lkpTPqZU0)<br>
+
+### [Player 1 VS Easy AI - Player 1 Wins](https://youtu.be/WZxzUaoWIsM)<br>
+
+### [Player 1 VS Easy AI - Easy AI Wins](https://youtu.be/pFyE1LfLLsI)<br>
+
+### [Player 1 VS Easy AI - Tie](https://youtu.be/Y9n3TAppVwE)<br>
+
+### [Player 1 VS Hard AI - Hard AI Wins](https://youtu.be/ZFStp8UCIBc)<br>
+
+### [Player 1 VS Hard AI - Tie](https://youtu.be/jB2B_n4UHmE)<br>
 <br>
 
 ## Game Functionality
