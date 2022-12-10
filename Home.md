@@ -1,4 +1,4 @@
-Welcome to the Tic-Tac-Toe wiki page!
+Welcome to the Tic_Tac_Toe wiki page!
 <br><br>
 Created by Claire Hopfensperger and Sam Stage
 <br>
