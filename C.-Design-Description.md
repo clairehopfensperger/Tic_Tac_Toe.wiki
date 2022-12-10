@@ -21,24 +21,24 @@ This FSM controls the whole game, following the simplified process of: <u>player
 ### Grid:
 <p align = "center">
 <img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6944.jpg" width = 400>
-</p><br>
+</p>
+<br>
 
 ### Diagram of controls:
 <p align = "center">
 <img src = "https://github.com/clairehopfensperger/Tic_Tac_Toe/blob/main/Media/IMG_6930.JPG" height = 600>
-</p><br>
-<br>
+</p>
+<br><br>
 
 ## <i>Tic_Tac_Toe.v</i>
-This is our top module that controls our entire game. It holds the FSM depicted above and handles user input for moves and AI enable and AI mode, output to seven segment and VGA, and instantiations of other modules. Our design consists of nine registers, one for each grid square, that held a value, '00' for empty, '01' for player 1, and '10' for player 2. Each time a user tries to make a move, their move is checked for validity, and their move is valid if the square they want to move to is empty ('00'). Then, the user's corresponding value is placed in that specific grid register, the screen is updated with the user's corresponding color (green for player 1 and pink for player 2) in the chosen grid square, and the outcome of the game is checked. The possible outcomes are "in progress," "player 1 win," "player 1 lose," and "tie." The game moves on to the other player if the outcome is "in progress," or if the outcome is any of the either three, then the screen changes to show who won (green for player 1, pink for player 2, or white for tie). 
+This is our top level module that controls our entire game. It holds the FSM depicted above and handles user input for moves and AI enable and AI mode, output to seven segment and VGA, and instantiations of other modules. Our design consists of nine registers, one for each grid square, that held a value, '00' for empty, '01' for player 1, and '10' for player 2. Each time a user tries to make a move, their move is checked for validity, and their move is valid if the square they want to move to is empty ('00'). Then, the user's corresponding value is placed in that specific grid register, the screen is updated with the user's corresponding color (green for player 1 and pink for player 2) in the chosen grid square, and the outcome of the game is checked. The possible outcomes are "in progress," "player 1 win," "player 1 lose," and "tie." The game moves on to the other player if the outcome is "in progress," or if the outcome is any of the either three, then the screen changes to show who won (green for player 1, pink for player 2, or white for tie). On reset, the game clears all the user inputs and the VGA output, redraws the initial empty grid, and restarts the game to player 1's turn.
 <br><br>
-<br>
 
 ## <i>AI_decide.v</i>
 This module is all of our hard-coded cases that determine what move the AI choses based on how the user has moved. The inputs are the mode selected by the user and the values held in the nine grid registers. The output is what grid square the AI decides to place in. If easy mode is selected, the AI choses to first open grid square there is and returns that value. If hard mode is selected, the AI follows the [move priority list](https://stackoverflow.com/questions/125557/what-algorithm-for-a-tic-tac-toe-game-can-i-use-to-determine-the-best-move-for) shown below and goes through the cases we hard-coded to determine the best move to make and returns the value of the grid the AI choses to place in.
 <br><br>
 
-### Move Priority:
+#### Move Priority:
 1. Next win
 2. Block opponent win
 3. Fork (has 2 corners, opposite two corners are empty, place in center)
@@ -47,20 +47,17 @@ This module is all of our hard-coded cases that determine what move the AI chose
 6. Play opposite corner (opponent has corner, place opposite)
 7. Empty corner
 8. Empty side
-<br>
+<br><br>
 
 ## <i>four_val_display.v</i>
-
-<br>
+This module instantiates the seven_segment module four times, one for each of the four displays we used, and decides what input value we want to display on the seven segment modules. We purposefully made the "thousands place" and "hundreds place" blank so we could make our display look more clean. The "tens place" or "most significant bit" always shows 'P' for player, and the "ones place" or "least significant bit" shows the current player value (1 for player 1, 2 for player 2) or who wins (1 for player 1, 2 for player 2, or 0 for tie).
+<br><br>
 
 ## <i>seven_segment.v</i>
-
-<br>
+This module converts input values to the necessary binary strings to display the values on the seven segment displays. Since the seven segment displays are active low, to turn on specific segments, we have to send a 0 there while we send a 1 to the segments we don't want to turn on.
+<br><br>
 
 ## <i>vga_adapter.v</i>
-
-<br>
-<br>
-
-Our design consists of 9 registers, each storing values that tell which player is in each register. Initially our FSM waits to receive a valid input that could be used as a move. The validity of this move is based on if the value in the register is 00. If that value is 00 then that register’s value is changed depending on which player is trying to place a move there (01 for player1 and 10 for player2).  After a move is placed successfully the FSM then goes on to redraw the grid with the new register location colored in to which value is stored in it. After the grid is redrawn, the FSM then checks to see if the game is still in progress or if one of the players have won. If a player has won, the screen is redrawn to display the winning color (Green for player1, pink for player 2,
-and white for a tie). The top level module has two extra inputs. One for selecting a gamemode (PVP or PVCOMPUTER) and the other for selecting the difficulty of the computer. Once the mode is selected the FSM will go through the branch that gets a valid move from the AI module that is instantiated in our top level module. 
+This module works by taking in x, y, color, and plot values, and it outputs the necessary values to display colors on the monitor. The x and y values are the specific coordinates in the 320x240 display where the VGA is to draw something, the color value is a three bit value that represents one of eight possible colors, and the plot value is whether or not to actually draw the color at that location. We always kept plot at 1'b1 because we always wanted to draw our colors at the specified locations.
+<br><br>
+We got this module along with the VGA modules instantiated in this one from <b>Sonny Grooms</b> who initially got it from <b>Obed Amaning-Yeboah</b>.
